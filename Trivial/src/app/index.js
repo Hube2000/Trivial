@@ -5,7 +5,7 @@ export default function Index() {
     <View style={styles.card}>
       <View style={styles.shadow} />
       <View style={styles.accueil}>
-        <Text style={styles.textAccueil}>Salut " {/*profil.n*/} "</Text>{" "}
+        <Text style={styles.textAccueil}>Salut " "</Text>
         {/*pour futurement le pseudo */}
         <Text style={styles.textAccueil}>On se fait une partie ?</Text>
         <Pressable
