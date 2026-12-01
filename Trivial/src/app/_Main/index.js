@@ -12,7 +12,7 @@ export default function Index() {
         <Text style={styles.textAccueil}>On se fait une partie ?</Text>
         <Pressable
           style={styles.buttonAccueil}
-          onPress={() => router.push(`_la/game`)}
+          onPress={() => router.push(`_Main/game`)}
           accessibilityRole="button"
           accessibilityLabel={`Lancer une partie`}
         >

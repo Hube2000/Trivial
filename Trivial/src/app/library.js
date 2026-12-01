@@ -6,7 +6,8 @@ import {
   ScrollView,
   StyleSheet,
   Text,
-  View
+  View,
+  br,
 } from "react-native";
 import QuestionComponent from "../Library/QuestionComponent";
 
@@ -126,77 +127,79 @@ export default function library() {
 
   return (
     <View>
-      {/* filter category */}
-      <Text>Filtré sur une categorie :</Text>
-      <View style={styles.contentViewAllign}>
-        <ScrollView horizontal={true}>
-          {typeListe.map((typeItem) => (
+      <View style={{ padding: 30, justifyContent: "space-between" }}>
+        {/* filter category */}
+        <Text>Filtré sur une categorie :</Text>
+        <View style={styles.contentViewAllign}>
+          <ScrollView horizontal={true}>
+            {typeListe.map((typeItem) => (
+              <Pressable
+                key={typeItem}
+                onPress={() => {
+                  if (selectedCategory === typeItem) {
+                    setselectedCategory(null);
+                  } else setselectedCategory(typeItem);
+                }}
+              >
+                <Text>| {typeItem} |</Text>
+              </Pressable>
+            ))}
+          </ScrollView>
+        </View>
+
+        {/* filter difficulty */}
+        <Text>Filtré sur une difficulté:</Text>
+        <View>
+          <ScrollView horizontal={true}>
             <Pressable
-              key={typeItem}
+              key="easy"
               onPress={() => {
-                if (selectedCategory === typeItem) {
-                  setselectedCategory(null);
-                } else setselectedCategory(typeItem);
+                if (selectedDifficulty === "easy") {
+                  setSelectedDifficulty(null);
+                } else setSelectedDifficulty("easy");
+              }}
+              title="easy"
+            >
+              <Text>easy -</Text>
+            </Pressable>
+            <Pressable
+              key="medium"
+              onPress={() => {
+                if (selectedDifficulty === "medium") {
+                  setSelectedDifficulty(null);
+                } else setSelectedDifficulty("medium");
               }}
             >
-              <Text>| {typeItem} |</Text>
+              <Text> medium -</Text>
             </Pressable>
-          ))}
-        </ScrollView>
+            <Pressable
+              key="hard"
+              onPress={() => {
+                if (selectedDifficulty === "hard") {
+                  setSelectedDifficulty(null);
+                } else setSelectedDifficulty("hard");
+              }}
+            >
+              <Text> hard </Text>
+            </Pressable>
+          </ScrollView>
+        </View>
+
+        {/* show data ( mainly for debug  for now )*/}
+
+        <Text>Library</Text>
+        <Text>Type select : {selectedCategory}</Text>
+        <Text>Difficulty select : {selectedDifficulty}</Text>
+        <Text>nb de question :{ALLQuestions.length}</Text>
+        <Pressable
+          onPress={() => {
+            setSelectedDifficulty(null);
+            setselectedCategory(null);
+          }}
+        >
+          <Text>Reset filtre</Text>
+        </Pressable>
       </View>
-
-      {/* filter difficulty */}
-      <Text>Filtré sur une difficulté:</Text>
-      <View>
-        <ScrollView horizontal={true}>
-          <Pressable
-            key="easy"
-            onPress={() => {
-              if (selectedDifficulty === "easy") {
-                setSelectedDifficulty(null);
-              } else setSelectedDifficulty("easy");
-            }}
-            title="easy"
-          >
-            <Text>easy -</Text>
-          </Pressable>
-          <Pressable
-            key="medium"
-            onPress={() => {
-              if (selectedDifficulty === "medium") {
-                setSelectedDifficulty(null);
-              } else setSelectedDifficulty("medium");
-            }}
-          >
-            <Text> medium -</Text>
-          </Pressable>
-          <Pressable
-            key="hard"
-            onPress={() => {
-              if (selectedDifficulty === "hard") {
-                setSelectedDifficulty(null);
-              } else setSelectedDifficulty("hard");
-            }}
-          >
-            <Text> hard </Text>
-          </Pressable>
-        </ScrollView>
-      </View>
-
-      {/* show data ( mainly for debug  for now )*/}
-
-      <Text>Library</Text>
-      <Text>Type select : {selectedCategory}</Text>
-      <Text>Difficulty select : {selectedDifficulty}</Text>
-      <Text>nb de question :{ALLQuestions.length}</Text>
-      <Pressable
-        onPress={() => {
-          setSelectedDifficulty(null);
-          setselectedCategory(null);
-        }}
-      >
-        <Text>Reset filtre</Text>
-      </Pressable>
       <FlatList
         data={
           selectedDifficulty == null && selectedCategory == null

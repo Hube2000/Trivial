@@ -12,6 +12,6 @@
     "**/*.tsx",
     ".expo/types/**/*.ts",
     "expo-env.d.ts",
-    "src/app/_la/_layout.js"
+    "src/app/_Main/_layout.js"
   ]
 }
