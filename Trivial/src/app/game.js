@@ -1,6 +1,6 @@
 import { useRouter } from "expo-router";
 import { useState } from "react";
-import { Button, Text, View, StyleSheet, Pressable } from "react-native";
+import { Pressable, StyleSheet, Text, View } from "react-native";
 
 // Les URLs des API
 const API = "https://opentdb.com/api.php?"; // Le lien API ne marche pas sans la précision du nombre de question (amount=x)
@@ -8,21 +8,38 @@ const API_CATEGORY = "https://opentdb.com/api_category.php";
 export default function game() {
   const router = useRouter();
   const [param, setParam] = useState(null);
+  const [nbQuestion, setNbQuestion] = useState(5);
+  if (nbQuestion < 1) {
+    setNbQuestion(1);
+  }
+  if (nbQuestion > 50) {
+    setNbQuestion(50);
+  }
+  const [category, setCategory] = useState(null);
+  const [difficulty, setDifficulty] = useState(null);
+  const [type, setType] = useState(null);
 
   return (
-     <View style={styles.card}>
+    <View style={styles.card}>
       <View style={styles.shadow} />
       <View style={styles.accueil}>
         <Text style={styles.textTitre}>Options</Text>
         <Text style={styles.textParam}>Nombre de questions</Text>
-        <Pressable
-          style={styles.buttonAccueil}
-          onPress={() => router.push(`/game`)}
-          accessibilityRole="button"
-          accessibilityLabel={`Lancer une partie`}
-        >
-          <Text style={styles.buttonAccueilText}>+1</Text>
-        </Pressable>
+        <View style={{ flexDirection: "row", alignItems: "center" }}>
+          <Pressable
+            style={styles.buttonAccueil}
+            onPress={() => setNbQuestion(nbQuestion - 1)}
+          >
+            <Text style={styles.buttonAccueilText}>-1</Text>
+          </Pressable>
+          <Pressable
+            style={styles.buttonAccueil}
+            onPress={() => setNbQuestion(nbQuestion + 1)}
+          >
+            <Text style={styles.buttonAccueilText}>+1</Text>
+          </Pressable>
+        </View>
+        <Text style={styles.textParam}>Nombre de question: {nbQuestion}</Text>
       </View>
     </View>
   );
@@ -66,4 +83,3 @@ const styles = StyleSheet.create({
     margin: 20,
   },
 });
-
