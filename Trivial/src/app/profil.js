@@ -1,6 +1,6 @@
 import { Pressable, StyleSheet, Text, View } from "react-native";
 
-export default function Index() {
+export default function profil() {
   return (
     <View style={styles.card}>
       <View style={styles.shadow} />
