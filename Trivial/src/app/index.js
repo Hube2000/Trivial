@@ -1,6 +1,8 @@
+import { useRouter } from "expo-router";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 
 export default function Index() {
+  const router = useRouter();
   return (
     <View style={styles.card}>
       <View style={styles.shadow} />
@@ -10,7 +12,7 @@ export default function Index() {
         <Text style={styles.textAccueil}>On se fait une partie ?</Text>
         <Pressable
           style={styles.buttonAccueil}
-          onPress={() => router.push(`/play/`)}
+          onPress={() => router.push(`/game`)}
           accessibilityRole="button"
           accessibilityLabel={`Lancer une partie`}
         >
@@ -18,7 +20,7 @@ export default function Index() {
         </Pressable>
         <Pressable
           style={styles.buttonQuestion}
-          onPress={() => router.push(``)}
+          onPress={() => router.push(`/library`)}
           accessibilityRole="button"
           accessibilityLabel={`Ouvrir la librairie des questions`}
         >

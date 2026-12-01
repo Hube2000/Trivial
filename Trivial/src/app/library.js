@@ -1,15 +1,12 @@
-import { router } from "expo-router";
 import { useEffect, useState } from "react";
 import {
   ActivityIndicator,
   FlatList,
   Pressable,
+  ScrollView,
   StyleSheet,
   Text,
-  View,
-  sleep,
-  Span,
-  ScrollView,
+  View
 } from "react-native";
 import QuestionComponent from "../Library/QuestionComponent";
 
@@ -25,7 +22,7 @@ const API_RESET_SESSION_TOKEN =
 
 const API_GET_TYPES = "https://opentdb.com/api_category.php"; //get the list of categories
 //main
-export default function Library() {
+export default function library() {
   //questions fetching and gestion
   const [session, SetSession] = useState(null);
   const [amountQuestionBDD, setAmountQuestionBDD] = useState(null);
