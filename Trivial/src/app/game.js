@@ -1,6 +1,6 @@
 import { useRouter } from "expo-router";
-import { useState } from "react";
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { useEffect, useState } from "react";
+import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 
 // Les URLs des API
 const API = "https://opentdb.com/api.php?"; // Le lien API ne marche pas sans la précision du nombre de question (amount=x)
@@ -15,9 +15,23 @@ export default function game() {
   if (nbQuestion > 50) {
     setNbQuestion(50);
   }
-  const [category, setCategory] = useState(null);
+  const [category, setCategory] = useState([]);
+  const [selectedCategory, setselectedCategory] = useState(null);
+
+  async function GetCategory() {
+    const categoryListResponse = await fetch(API_CATEGORY);
+    const categoryListData = await categoryListResponse.json();
+    const categoryList = categoryListData.trivia_categories.map(
+      (item) => item.name,
+    );
+    setCategory(categoryList);
+  }
   const [difficulty, setDifficulty] = useState(null);
   const [type, setType] = useState(null);
+
+  useEffect(() => {
+    GetCategory();
+  }, []);
 
   return (
     <View style={styles.card}>
@@ -40,6 +54,32 @@ export default function game() {
           </Pressable>
         </View>
         <Text style={styles.textParam}>Nombre de question: {nbQuestion}</Text>
+        <Text style={styles.textParam}>Catégorie: {category}</Text>
+        <View
+          style={{
+            flexDirection: "row",
+            alignItems: "center",
+            flexWrap: "wrap",
+          }}
+        >
+          <ScrollView horizontal={true}>
+            {category.map((categoryItem) => (
+              <Pressable
+                key={categoryItem}
+                onPress={() => {
+                  if (selectedCategory === categoryItem) {
+                    setselectedCategory(null);
+                  } else setselectedCategory(categoryItem);
+                }}
+              >
+                <Text>| {categoryItem} |</Text>
+              </Pressable>
+            ))}
+          </ScrollView>
+        </View>
+        <Text style={styles.textParam}>Catégorie: {selectedCategory}</Text>
+        <Text style={styles.textParam}>Difficulté: {difficulty}</Text>
+        <Text style={styles.textParam}>Type: {type}</Text>
       </View>
     </View>
   );
