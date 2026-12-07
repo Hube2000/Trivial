@@ -46,15 +46,8 @@ const styles = StyleSheet.create({
     position: "relative",
     marginHorizontal: "12%",
     marginVertical: "20%",
-  },
-  shadow: {
-    position: "absolute",
-    top: 8,
-    left: 8,
-    right: -10,
-    bottom: -10,
+    boxShadow: "8px 8px 0px 0px rgba(0, 0, 0, 0.25)",
     borderRadius: 20,
-    backgroundColor: "#bfc4c8",
   },
   profil: {
     flex: 1,

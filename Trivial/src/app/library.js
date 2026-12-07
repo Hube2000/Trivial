@@ -32,8 +32,9 @@ export default function library() {
 
   //filter
   const [typeListe, setTypeListe] = useState([]);
-  const [selectedCategory, setselectedCategory] = useState(null);
+  const [selectedCategory, setSelectedCategory] = useState(null);
   const [selectedDifficulty, setSelectedDifficulty] = useState(null);
+  const [showCategory, setShowCategory] = useState(false);
 
   useEffect(() => {
     LoadQuestions();
@@ -125,32 +126,20 @@ export default function library() {
   //
 
   return (
-    <View>
-      {/* filter category */}
-      <Text>Filtré sur une categorie :</Text>
-      <View style={styles.contentViewAllign}>
-        <ScrollView horizontal={true}>
-          {typeListe.map((typeItem) => (
-            <Pressable
-              key={typeItem}
-              onPress={() => {
-                if (selectedCategory === typeItem) {
-                  setselectedCategory(null);
-                } else setselectedCategory(typeItem);
-              }}
-            >
-              <Text>| {typeItem} |</Text>
-            </Pressable>
-          ))}
-        </ScrollView>
-      </View>
 
-      {/* filter difficulty */}
-      <Text>Filtré sur une difficulté:</Text>
-      <View>
+    <ScrollView
+      contentContainerStyle={styles.accueilContent}
+    >
+      {/* filtre difficulté */}
+      <Text style = {{ fontWeight: "bold", margin: 10 }}>Difficultés :</Text>
+      <View style={styles.difficultyRow}>
         <ScrollView horizontal={true}>
           <Pressable
             key="easy"
+            style={[
+              styles.difficultyButton,
+              selectedDifficulty === "easy" && styles.difficultyButtonActive
+            ]}
             onPress={() => {
               if (selectedDifficulty === "easy") {
                 setSelectedDifficulty(null);
@@ -158,17 +147,22 @@ export default function library() {
             }}
             title="easy"
           >
-            <Text>easy -</Text>
+            <Text style={[styles.difficultyButtonText, selectedDifficulty === "easy" && styles.difficultyButtonTextActive]}>easy </Text>
           </Pressable>
           <Pressable
             key="medium"
+            style={[
+              styles.difficultyButton,
+              selectedDifficulty === "medium" && styles.difficultyButtonActive
+            ]}
             onPress={() => {
               if (selectedDifficulty === "medium") {
                 setSelectedDifficulty(null);
               } else setSelectedDifficulty("medium");
             }}
+            title="medium"
           >
-            <Text> medium -</Text>
+            <Text style={[styles.difficultyButtonText, selectedDifficulty === "medium" && styles.difficultyButtonTextActive]}>medium </Text>
           </Pressable>
           <Pressable
             key="hard"
@@ -177,66 +171,129 @@ export default function library() {
                 setSelectedDifficulty(null);
               } else setSelectedDifficulty("hard");
             }}
+            style={[
+              styles.difficultyButton,
+              selectedDifficulty === "hard" && styles.difficultyButtonActive
+            ]}
           >
-            <Text> hard </Text>
+            <Text style={[styles.difficultyButtonText, selectedDifficulty === "hard" && styles.difficultyButtonTextActive]}> hard </Text>
           </Pressable>
         </ScrollView>
+
+
       </View>
+      {/* dépliants par catégorie */}
+      {typeListe.map((category) => {
+        const categoryQuestions = ALLQuestions.filter(
+          (question) =>
+            question.category === category &&
+            (!selectedDifficulty || question.difficulty === selectedDifficulty)
+        );
 
-      {/* show data ( mainly for debug  for now )*/}
+        const isExpanded = selectedCategory === category;
 
-      <Text>Library</Text>
-      <Text>Type select : {selectedCategory}</Text>
-      <Text>Difficulty select : {selectedDifficulty}</Text>
-      <Text>nb de question :{ALLQuestions.length}</Text>
-      <Pressable
-        onPress={() => {
-          setSelectedDifficulty(null);
-          setselectedCategory(null);
-        }}
-      >
-        <Text>Reset filtre</Text>
-      </Pressable>
-      <FlatList
-        data={
-          selectedDifficulty == null && selectedCategory == null
-            ? ALLQuestions
-            : visibleQuestions
-        }
-        keyExtractor={(item, index) => index.toString()}
-        onEndReached={() => LoadQuestions()}
-        onEndReachedThreshold={0.5}
-        renderItem={({ item }) => (
-          <View style={styles.question}>
-            <QuestionComponent item={item} />
+        return (
+          <View key={category}>
+            <Pressable
+              style={styles.categoryHeader}
+              onPress={() => setSelectedCategory(isExpanded ? null : category)}
+            >
+              <Text style={styles.categoryTitle}>
+                {isExpanded ? "▼" : "▶"} {category} ({categoryQuestions.length})
+              </Text>
+            </Pressable>
+
+            {isExpanded && categoryQuestions.length === 0 && (
+              <Text style={styles.empty}>
+                Aucune question chargée pour cette catégorie : Chargez plus de questions
+              </Text>
+            )}
+
+            {isExpanded &&
+              categoryQuestions.map((item, index) => (
+                <View key={`${category}-${index}`} style={styles.question}>
+                  <QuestionComponent item={item} />
+                </View>
+              ))}
           </View>
-        )}
-        ListFooterComponent={
-          loadingMore ? (
-            <ActivityIndicator style={styles.loadingIndicator} size="large" />
-          ) : null
-        }
-        ListEmptyComponent={
-          <Text style={{ textAlign: "center" }}>
-            Aucune question ne correspond à vos filtres
-          </Text>
-        }
-      />
-    </View>
-  );
-}
+        );
+      })}
 
+      {/* remplace le onEndReached de la FlatList */}
+      <Pressable
+        style={styles.loadMore}
+        onPress={() => LoadQuestions()}
+        disabled={loadingMore}
+      >
+        {loadingMore ? (
+          <ActivityIndicator />
+        ) : (
+          <Text>Charger plus de questions ({ALLQuestions.length})</Text>
+        )}
+      </Pressable>
+    </ScrollView>
+);
+}
+   
 const styles = StyleSheet.create({
-  question: {
-    padding: 7,
-    borderColor: "darkgray",
-    borderWidth: 1,
+
+  accueilContent: {
+    padding: 12,
+    alignItems: "stretch",
   },
-  loadingIndicator: {
-    padding: 25,
-  },
-  contentViewAllign: {
+  difficultyRow: {
     flexDirection: "row",
-    flexWrap: "wrap",
+    alignItems: "center",
+    marginBottom: 12,
+  },
+  difficultyButton: {
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    borderWidth: 1,
+    borderRadius: 16,
+    marginHorizontal: 6,
+    justifyContent: "space-around",
+  },
+  difficultyButtonText: {
+    color: "black",
+  },
+  difficultyButtonActive: {
+    backgroundColor: "#a34c8c",
+  },
+  difficultyButtonTextActive: { 
+    color: "white",
+  },
+  categoryHeader: {
+    paddingVertical: 12,
+    paddingHorizontal: 16,
+    marginBottom: 8,
+    borderWidth: 1,
+    borderRadius: 18,
+    backgroundColor: "pink",
+  },
+  categoryTitle: {
+    fontSize: 15,
+    fontWeight: "600",
+  },
+  question: {
+    marginHorizontal: 8,
+    marginBottom: 8,
+    padding: 12,
+    backgroundColor: "#f6f7f8",
+    borderRadius: 8,
+    borderWidth: 0.5,
+    borderLeftWidth: 3,
+    borderLeftColor: "#a34c8c",
+  },
+  empty: {
+    textAlign: "center",
+    marginBottom: 8,
+  },
+  loadMore: {
+    alignItems: "center",
+    paddingVertical: 12,
+    marginTop: 4,
+    borderWidth: 1,
+    borderRadius: 20,
   },
 });

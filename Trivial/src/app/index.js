@@ -5,7 +5,6 @@ export default function Index() {
   const router = useRouter();
   return (
     <View style={styles.card}>
-      <View style={styles.shadow} />
       <View style={styles.accueil}>
         <Text style={styles.textAccueil}>Salut</Text>
         {/*pour futurement le pseudo */}
@@ -37,15 +36,8 @@ const styles = StyleSheet.create({
     position: "relative",
     marginHorizontal: "12%",
     marginVertical: "20%",
-  },
-  shadow: {
-    position: "absolute",
-    top: 8,
-    left: 8,
-    right: -10,
-    bottom: -10,
+    boxShadow: "8px 8px 0px 0px rgba(0, 0, 0, 0.25)",
     borderRadius: 20,
-    backgroundColor: "#bfc4c8",
   },
   accueil: {
     flex: 1,
