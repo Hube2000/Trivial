@@ -26,8 +26,10 @@ export default function game() {
     );
     setCategory(categoryList);
   }
-  const [difficulty, setDifficulty] = useState(null);
-  const [type, setType] = useState(null);
+  const [difficulty, setDifficulty] = useState([]);
+  const [selectedDifficulty, setselectedDifficulty] = useState(null);
+  const [type, setType] = useState([]);
+  const [selectedType, setselectedType] = useState(null);
 
   useEffect(() => {
     GetCategory();
@@ -54,32 +56,97 @@ export default function game() {
           </Pressable>
         </View>
         <Text style={styles.textParam}>Nombre de question: {nbQuestion}</Text>
-        <Text style={styles.textParam}>Catégorie: {category}</Text>
-        <View
-          style={{
-            flexDirection: "row",
-            alignItems: "center",
-            flexWrap: "wrap",
-          }}
-        >
-          <ScrollView horizontal={true}>
+        <Text style={styles.textParam}>Catégories</Text>
+        <View style={styles.categoryList}>
+          <ScrollView horizontal>
             {category.map((categoryItem) => (
               <Pressable
                 key={categoryItem}
+                style={[
+                  styles.categoryButton,
+                  selectedCategory === categoryItem &&
+                    styles.categoryButtonSelected,
+                ]}
                 onPress={() => {
                   if (selectedCategory === categoryItem) {
                     setselectedCategory(null);
                   } else setselectedCategory(categoryItem);
                 }}
               >
-                <Text>| {categoryItem} |</Text>
+                <Text
+                  style={[
+                    styles.categoryButtonText,
+                    selectedCategory === categoryItem &&
+                      styles.categoryButtonTextSelected,
+                  ]}
+                >
+                  {categoryItem}
+                </Text>
               </Pressable>
             ))}
           </ScrollView>
         </View>
-        <Text style={styles.textParam}>Catégorie: {selectedCategory}</Text>
-        <Text style={styles.textParam}>Difficulté: {difficulty}</Text>
-        <Text style={styles.textParam}>Type: {type}</Text>
+        <Text style={styles.textParam}>{selectedCategory}</Text>
+        <Text style={styles.textParam}>Difficultés</Text>
+        <View style={styles.categoryList}>
+          <ScrollView horizontal>
+            {["easy", "medium", "hard"].map((difficultyItem) => (
+              <Pressable
+                key={difficultyItem}
+                style={[
+                  styles.categoryButton,
+                  selectedDifficulty === difficultyItem &&
+                    styles.categoryButtonSelected,
+                ]}
+                onPress={() => {
+                  if (selectedDifficulty === difficultyItem) {
+                    setselectedDifficulty(null);
+                  } else setselectedDifficulty(difficultyItem);
+                }}
+              >
+                <Text
+                  style={[
+                    styles.categoryButtonText,
+                    selectedDifficulty === difficultyItem &&
+                      styles.categoryButtonTextSelected,
+                  ]}
+                >
+                  {difficultyItem}
+                </Text>
+              </Pressable>
+            ))}
+          </ScrollView>
+        </View>
+        <Text style={styles.textParam}>Difficulté: {selectedDifficulty}</Text>
+        <View style={styles.categoryList}>
+          <ScrollView horizontal>
+            {["multiple", "boolean"].map((typeItem) => (
+              <Pressable
+                key={typeItem}
+                style={[
+                  styles.categoryButton,
+                  selectedType === typeItem && styles.categoryButtonSelected,
+                ]}
+                onPress={() => {
+                  if (selectedType === typeItem) {
+                    setselectedType(null);
+                  } else setselectedType(typeItem);
+                }}
+              >
+                <Text
+                  style={[
+                    styles.categoryButtonText,
+                    selectedType === typeItem &&
+                      styles.categoryButtonTextSelected,
+                  ]}
+                >
+                  {typeItem}
+                </Text>
+              </Pressable>
+            ))}
+          </ScrollView>
+        </View>
+        <Text style={styles.textParam}>Type: {selectedType}</Text>
       </View>
     </View>
   );
@@ -121,5 +188,9 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20,
     paddingVertical: 12,
     margin: 20,
+  },
+  categoryList: {
+    flexDirection: "row",
+    marginVertical: 10,
   },
 });
