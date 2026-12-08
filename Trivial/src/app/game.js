@@ -1,6 +1,6 @@
 import { useRouter } from "expo-router";
-import { useState } from "react";
-import { Button, Text, View } from "react-native";
+import { useEffect, useState } from "react";
+import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 
 // Les URLs des API
 const API = "https://opentdb.com/api.php?"; // Le lien API ne marche pas sans la précision du nombre de question (amount=x)
@@ -8,11 +8,189 @@ const API_CATEGORY = "https://opentdb.com/api_category.php";
 export default function game() {
   const router = useRouter();
   const [param, setParam] = useState(null);
+  const [nbQuestion, setNbQuestion] = useState(5);
+  if (nbQuestion < 1) {
+    setNbQuestion(1);
+  }
+  if (nbQuestion > 50) {
+    setNbQuestion(50);
+  }
+  const [category, setCategory] = useState([]);
+  const [selectedCategory, setselectedCategory] = useState(null);
+
+  async function GetCategory() {
+    const categoryListResponse = await fetch(API_CATEGORY);
+    const categoryListData = await categoryListResponse.json();
+    const categoryList = categoryListData.trivia_categories.map(
+      (item) => item.name,
+    );
+    setCategory(categoryList);
+  }
+  const [difficulty, setDifficulty] = useState([]);
+  const [selectedDifficulty, setselectedDifficulty] = useState(null);
+  const [type, setType] = useState([]);
+  const [selectedType, setselectedType] = useState(null);
+
+  useEffect(() => {
+    GetCategory();
+  }, []);
 
   return (
-    <View>
-      <Text>Param: {param}</Text>
-      <Button title="Aller à l'Index" onPress={() => router.push("/")} />
+    <View style={styles.card}>
+      <View style={styles.shadow} />
+      <View style={styles.accueil}>
+        <Text style={styles.textTitre}>Options</Text>
+        <Text style={styles.textParam}>Nombre de questions</Text>
+        <View style={{ flexDirection: "row", alignItems: "center" }}>
+          <Pressable
+            style={styles.buttonAccueil}
+            onPress={() => setNbQuestion(nbQuestion - 1)}
+          >
+            <Text style={styles.buttonAccueilText}>-1</Text>
+          </Pressable>
+          <Pressable
+            style={styles.buttonAccueil}
+            onPress={() => setNbQuestion(nbQuestion + 1)}
+          >
+            <Text style={styles.buttonAccueilText}>+1</Text>
+          </Pressable>
+        </View>
+        <Text style={styles.textParam}>Nombre de question: {nbQuestion}</Text>
+        <Text style={styles.textParam}>Catégories</Text>
+        <View style={styles.categoryList}>
+          <ScrollView horizontal>
+            {category.map((categoryItem) => (
+              <Pressable
+                key={categoryItem}
+                style={[
+                  styles.categoryButton,
+                  selectedCategory === categoryItem &&
+                    styles.categoryButtonSelected,
+                ]}
+                onPress={() => {
+                  if (selectedCategory === categoryItem) {
+                    setselectedCategory(null);
+                  } else setselectedCategory(categoryItem);
+                }}
+              >
+                <Text
+                  style={[
+                    styles.categoryButtonText,
+                    selectedCategory === categoryItem &&
+                      styles.categoryButtonTextSelected,
+                  ]}
+                >
+                  {categoryItem}
+                </Text>
+              </Pressable>
+            ))}
+          </ScrollView>
+        </View>
+        <Text style={styles.textParam}>{selectedCategory}</Text>
+        <Text style={styles.textParam}>Difficultés</Text>
+        <View style={styles.categoryList}>
+          <ScrollView horizontal>
+            {["easy", "medium", "hard"].map((difficultyItem) => (
+              <Pressable
+                key={difficultyItem}
+                style={[
+                  styles.categoryButton,
+                  selectedDifficulty === difficultyItem &&
+                    styles.categoryButtonSelected,
+                ]}
+                onPress={() => {
+                  if (selectedDifficulty === difficultyItem) {
+                    setselectedDifficulty(null);
+                  } else setselectedDifficulty(difficultyItem);
+                }}
+              >
+                <Text
+                  style={[
+                    styles.categoryButtonText,
+                    selectedDifficulty === difficultyItem &&
+                      styles.categoryButtonTextSelected,
+                  ]}
+                >
+                  {difficultyItem}
+                </Text>
+              </Pressable>
+            ))}
+          </ScrollView>
+        </View>
+        <Text style={styles.textParam}>Difficulté: {selectedDifficulty}</Text>
+        <View style={styles.categoryList}>
+          <ScrollView horizontal>
+            {["multiple", "boolean"].map((typeItem) => (
+              <Pressable
+                key={typeItem}
+                style={[
+                  styles.categoryButton,
+                  selectedType === typeItem && styles.categoryButtonSelected,
+                ]}
+                onPress={() => {
+                  if (selectedType === typeItem) {
+                    setselectedType(null);
+                  } else setselectedType(typeItem);
+                }}
+              >
+                <Text
+                  style={[
+                    styles.categoryButtonText,
+                    selectedType === typeItem &&
+                      styles.categoryButtonTextSelected,
+                  ]}
+                >
+                  {typeItem}
+                </Text>
+              </Pressable>
+            ))}
+          </ScrollView>
+        </View>
+        <Text style={styles.textParam}>Type: {selectedType}</Text>
+      </View>
     </View>
   );
 }
+
+const styles = StyleSheet.create({
+  card: {
+    flex: 1,
+    position: "relative",
+    marginHorizontal: "12%",
+    marginVertical: "20%",
+  },
+  shadow: {
+    position: "absolute",
+    top: 8,
+    left: 8,
+    right: -10,
+    bottom: -10,
+    borderRadius: 20,
+    backgroundColor: "#bfc4c8",
+  },
+  accueil: {
+    flex: 1,
+    borderRadius: 20,
+    padding: "1%",
+    alignItems: "center",
+    justifyContent: "center",
+    backgroundColor: "pink",
+  },
+  textTitre: {
+    fontSize: 24,
+    fontWeight: "bold",
+    margin: "1%",
+  },
+  buttonAccueil: {
+    borderWidth: 1,
+    borderColor: "black",
+    borderRadius: 8,
+    paddingHorizontal: 20,
+    paddingVertical: 12,
+    margin: 20,
+  },
+  categoryList: {
+    flexDirection: "row",
+    marginVertical: 10,
+  },
+});
