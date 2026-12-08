@@ -53,6 +53,9 @@ export default function game() {
   }, []);
 
   return (
+    // a faire: on passe a trivia l'api deja complete( passer par une fonction pr build est push avec router les param et changes la page)
+    //router.push({ pathname: '/account/settings', params: { user: 'jane' } });
+
     <View style={styles.card}>
       <View style={styles.shadow} />
       <View style={styles.accueil}>
