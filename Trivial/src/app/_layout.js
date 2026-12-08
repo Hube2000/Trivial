@@ -24,8 +24,10 @@ export default function TabsLayout() {
       />
       <Tabs.Screen
         name="game"
+        visib
         options={{
           title: "game",
+          tabBarItemStyle: { display: "none" },
           tabBarIcon: ({ color, size }) => (
             <Ionicons name="play" size={size} color={color} />
           ),
