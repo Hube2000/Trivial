@@ -3,7 +3,8 @@ import { useEffect, useState } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 
 // Les URLs des API
-const API = "https://opentdb.com/api.php?"; // Le lien API ne marche pas sans la précision du nombre de question (amount=x)
+const API = "https://opentdb.com/api.php";
+
 const API_CATEGORY = "https://opentdb.com/api_category.php";
 export default function game() {
   const router = useRouter();
@@ -30,6 +31,22 @@ export default function game() {
   const [selectedDifficulty, setselectedDifficulty] = useState(null);
   const [type, setType] = useState([]);
   const [selectedType, setselectedType] = useState(null);
+
+  function buildApiUrl() {
+    const params = new URLSearchParams({ amount: String(nbQuestion) });
+
+    if (selectedCategory !== null) {
+      params.set("category", String(selectedCategory));
+    }
+    if (selectedDifficulty) {
+      params.set("difficulty", selectedDifficulty);
+    }
+    if (selectedType) {
+      params.set("type", selectedType);
+    }
+
+    return `${API}?${params.toString()}`;
+  }
 
   useEffect(() => {
     GetCategory();
