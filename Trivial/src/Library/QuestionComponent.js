@@ -10,12 +10,22 @@ import {
   sleep,
 } from "react-native";
 
+  // fix the unknown characters 
+  function decodeCharacters(text) {
+  return text
+    .replace(/&quot;/g, '"')
+    .replace(/&#039;/g, "'")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&amp;/g, "&");
+}
+
 export default function QuestionComponent({ item }) {
   return (
     <View style={styles.questionBox}>
-      <Text style={styles.question}>{item.question}</Text>
+      <Text style={styles.question}>{decodeCharacters(item.question)}</Text>
       <Text style={styles.spec}>
-        {item.type} - {item.difficulty} - {item.category}
+        {decodeCharacters(item.type)} - {item.difficulty} - {decodeCharacters(item.category)}
       </Text>
     </View>
   );
