@@ -9,7 +9,12 @@ import {
 } from "react-native";
 import { useEffect, useState } from "react";
 import { serchParams } from "expo-router";
-import { useRouter, router, getParam } from "expo-router";
+import {
+  useRouter,
+  router,
+  getParam,
+  useGlobalSearchParams,
+} from "expo-router";
 
 function decodeCharacters(text) {
   return text
@@ -21,11 +26,11 @@ function decodeCharacters(text) {
 }
 //(nbQuestion, category, difficulty, type);
 export default function QuestionComponent() {
-  API = router.background.getParam("api");
+  const link = useGlobalSearchParams();
   return (
     <View>
-      <Text>LE TRIVA C ICI</Text>
-      <Text>{API}</Text>
+      <Text>LE TRIVIA C ICI</Text>
+      <Text>{link.api}</Text>
     </View>
   );
 }
