@@ -7,6 +7,9 @@ import {
   View,
   sleep,
 } from "react-native";
+import { useEffect, useState } from "react";
+import { serchParams } from "expo-router";
+import { useRouter, router, getParam } from "expo-router";
 
 function decodeCharacters(text) {
   return text
@@ -17,13 +20,12 @@ function decodeCharacters(text) {
     .replace(/&amp;/g, "&");
 }
 //(nbQuestion, category, difficulty, type);
-const QuestionComponent = ({ nbQuestion, difficulty, category, type }) => {
+export default function QuestionComponent() {
+  API = router.background.getParam("api");
   return (
     <View>
       <Text>LE TRIVA C ICI</Text>
-      <Text>
-        {nbQuestion} - {difficulty} - {category} - {type}
-      </Text>
+      <Text>{API}</Text>
     </View>
   );
-};
+}

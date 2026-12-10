@@ -34,6 +34,16 @@ export default function TabsLayout() {
         }}
       />
       <Tabs.Screen
+        name="Game/trivia"
+        options={{
+          title: "Game/trivia",
+          tabBarItemStyle: { display: "none" },
+          tabBarIcon: ({ color, size }) => (
+            <Ionicons name="play" size={size} color={color} />
+          ),
+        }}
+      />
+      <Tabs.Screen
         name="profil"
         options={{
           title: "profil",

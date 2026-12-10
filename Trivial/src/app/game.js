@@ -17,6 +17,7 @@ export default function game() {
   }
   const [category, setCategory] = useState([]);
   const [selectedCategory, setselectedCategory] = useState(null);
+  const API = "https://opentdb.com/api.php?amount=";
 
   async function GetCategory() {
     const categoryListResponse = await fetch(API_CATEGORY);
@@ -35,6 +36,29 @@ export default function game() {
     GetCategory();
   }, []);
 
+  function startGame() {
+    // on start game build API link
+    //ex:https://opentdb.com/api.php?amount=10&category=21&type=multiple
+    // add the amount of question
+    let BuildAPI = API + nbQuestion;
+    // add the category if selected
+    if (selectedCategory != null) {
+      BuildAPI = BuildAPI + "&category=" + selectedCategory;
+    }
+    // add the difficulty if selected
+    if (selectedDifficulty != null) {
+      BuildAPI = BuildAPI + "&difficulty=" + selectedDifficulty;
+    }
+    if (selectedType != null) {
+      BuildAPI = BuildAPI + "&type=" + selectedType;
+    }
+    router.push({
+      pathname: "/Game/trivia",
+      params: {
+        api: BuildAPI,
+      },
+    });
+  }
   return (
     // a faire: on passe a trivia l'api deja complete( passer par une fonction pr build est push avec router les param et changes la page)
     //router.push({ pathname: '/account/settings', params: { user: 'jane' } });
@@ -150,6 +174,10 @@ export default function game() {
           </ScrollView>
         </View>
         <Text style={styles.textParam}>Type: {selectedType}</Text>
+
+        <Pressable style={styles.buttonAccueil} onPress={startGame}>
+          <Text style={styles.buttonAccueilText}>Start Game</Text>
+        </Pressable>
       </View>
     </View>
   );
