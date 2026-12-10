@@ -4,7 +4,6 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 
 // Les URLs des API
 const API = "https://opentdb.com/api.php";
-
 const API_CATEGORY = "https://opentdb.com/api_category.php";
 export default function game() {
   const router = useRouter();
@@ -33,42 +32,40 @@ export default function game() {
   const [type, setType] = useState([]);
   const [selectedType, setselectedType] = useState(null);
 
-  function buildApiUrl() {
-    const params = new URLSearchParams({ amount: String(nbQuestion) });
-
-    if (selectedCategory !== null) {
-      params.set("category", String(selectedCategory));
-    }
-    if (selectedDifficulty) {
-      params.set("difficulty", selectedDifficulty);
-    }
-    if (selectedType) {
-      params.set("type", selectedType);
-    }
-
-    return `${API}?${params.toString()}`;
-  }
-
   useEffect(() => {
     GetCategory();
   }, []);
 
-  function startGame() {
+  async function startGame() {
+    // const API_CATEGORY = "https://opentdb.com/api_category.php";
     // on start game build API link
     //ex:https://opentdb.com/api.php?amount=10&category=21&type=multiple
     // add the amount of question
     let BuildAPI = API + nbQuestion;
     // add the category if selected
     if (selectedCategory != null) {
-      BuildAPI = BuildAPI + "&category=" + selectedCategory;
+      //fetch
+      const api_category_json = await fetch(API_CATEGORY);
+      const api_category_json_reponse = await api_category_json.json();
+      //find the id for the category selected
+      const category = api_category_json_reponse.trivia_categories.find(
+        (item) => item.name === selectedCategory,
+      );
+      //build the link
+      if (category) {
+        BuildAPI = BuildAPI + "&category=" + category.id;
+      }
     }
     // add the difficulty if selected
     if (selectedDifficulty != null) {
       BuildAPI = BuildAPI + "&difficulty=" + selectedDifficulty;
     }
+    //add the type if selected
     if (selectedType != null) {
       BuildAPI = BuildAPI + "&type=" + selectedType;
     }
+
+    //push the link to trivia page with param
     router.push({
       pathname: "/Game/trivia",
       params: {
