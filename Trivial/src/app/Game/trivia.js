@@ -17,7 +17,7 @@ function decodeCharacters(text) {
 }
 //(nbQuestion, category, difficulty, type);
 export default function QuestionComponent() {
-  const link = useGlobalSearchParams();
+  const link = useLocalSearchParams();
   return (
     <View>
       <Text>LE TRIVIA C ICI</Text>
