@@ -26,8 +26,7 @@ const API_GET_TYPES = "https://opentdb.com/api_category.php"; //get the list of 
 //main
 export default function library() {
   const [likes, setLikes] = useState([]);
-  function aimer(id) {
-    console.log("like : ", likes.includes(id));
+  async function aimer(id) {
     let nouveaux;
     if (likes.includes(id)) {
       nouveaux = likes.filter((l) => l !== id);

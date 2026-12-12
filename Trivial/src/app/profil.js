@@ -1,14 +1,44 @@
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import * as Device from "expo-device";
+import { useEffect, useState } from "react";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+const deviceName = Device.deviceName;
+
+// il faut rajouter expo-devicepr le profile
 
 export default function profil() {
+  const [likes, setLikes] = useState([]);
+  async function chargerLikes() {
+    const texte = await AsyncStorage.getItem("likes");
+
+    if (texte !== null) {
+      setLikes(JSON.parse(texte));
+    } else {
+      setLikes([]);
+    }
+  }
+
+  useEffect(() => {
+    chargerLikes(); //for the filter
+  }, []);
   return (
     <View style={styles.card}>
+      <Pressable style={styles.reloadButton} onPress={chargerLikes}>
+        <Text style={styles.reloadButtonText}>↻</Text>
+      </Pressable>
       <View style={styles.shadow} />
       <View style={styles.profil}>
-        <Text style={styles.textConnexion}>Connexion</Text>
-        <Text style={styles.profilText}>{/*profil.n*/} P'tit - Mouton</Text>
-        <Text style={styles.profilText}>{/*bestScore.n*/} 9999</Text>
-        <Text style={styles.profilText}>{/*profil.n*/} Acteur Porno</Text>
+        <Text style={styles.textConnexion}>Bienvenue</Text>
+        <Text style={styles.profilText}>{deviceName}</Text>
+        <Text style={styles.profilText}>
+          Meilleur score :{/*bestScore.n*/} 9999
+        </Text>
+        <ScrollView style={styles.likesScroll}>
+          <Text style={styles.profilText}>
+            Cathegory prefere : {"\n"}
+            {likes.join("\n")}
+          </Text>
+        </ScrollView>
         <View style={styles.connexion}>
           <Pressable
             style={styles.buttonConnexion}
@@ -63,6 +93,22 @@ const styles = StyleSheet.create({
     fontWeight: "bold",
     margin: "2%",
   },
+  reloadButton: {
+    position: "absolute",
+    top: 30,
+    right: 15,
+    zIndex: 1,
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    alignItems: "center",
+    backgroundColor: "white",
+    borderWidth: 1,
+    borderColor: "grey",
+  },
+  reloadButtonText: {
+    fontSize: 24,
+  },
   profilText: {
     fontSize: 15,
     paddingHorizontal: "12%",
@@ -70,6 +116,9 @@ const styles = StyleSheet.create({
     margin: "3%",
     borderWidth: 1,
     borderRadius: 20,
+  },
+  likesScroll: {
+    maxHeight: 250, //ne pas toucher je sais pas pk mais ca fix les visuels de le mettre ultra haut
   },
   connexion: {
     position: "absolute",
