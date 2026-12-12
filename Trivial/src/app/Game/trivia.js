@@ -27,7 +27,7 @@ export default function Trivia() {
   }, [api]);
 
   if (questions == null) {
-    return <ActivityIndicator style={{ flex: 1 }} />;
+    return <ActivityIndicator size="large" style={{ flex: 1 }} />;
   }
 
   return (
