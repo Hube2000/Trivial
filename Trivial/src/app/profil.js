@@ -1,4 +1,11 @@
-import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import {
+  Alert,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  View,
+} from "react-native";
 import * as Device from "expo-device";
 import { useEffect, useState } from "react";
 import AsyncStorage from "@react-native-async-storage/async-storage";
@@ -8,6 +15,10 @@ const deviceName = Device.deviceName;
 
 export default function profil() {
   const [likes, setLikes] = useState([]);
+  function afficherIndisponible() {
+    Alert.alert("Cette fonctionnalité n'est pas encore disponible.");
+  }
+
   async function chargerLikes() {
     const texte = await AsyncStorage.getItem("likes");
 
@@ -42,7 +53,7 @@ export default function profil() {
         <View style={styles.connexion}>
           <Pressable
             style={styles.buttonConnexion}
-            onPress={() => router.push(``)}
+            onPress={afficherIndisponible}
             accessibilityRole="button"
             accessibilityLabel={`Connexion par Google`}
           >
@@ -50,7 +61,7 @@ export default function profil() {
           </Pressable>
           <Pressable
             style={styles.buttonConnexion}
-            onPress={() => router.push(``)}
+            onPress={afficherIndisponible}
             accessibilityRole="button"
             accessibilityLabel={`Connexion par Je sais plus ce que c'est M`}
           >
@@ -58,7 +69,7 @@ export default function profil() {
           </Pressable>
           <Pressable
             style={styles.buttonConnexion}
-            onPress={() => router.push(``)}
+            onPress={afficherIndisponible}
             accessibilityRole="button"
             accessibilityLabel={`Connexion par Facebook`}
           >
