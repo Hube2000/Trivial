@@ -1,20 +1,11 @@
+import { useEffect, useState } from "react";
 import {
   ActivityIndicator,
-  FlatList,
-  Pressable,
   StyleSheet,
   Text,
   View,
-  sleep,
 } from "react-native";
-import { useEffect, useState } from "react";
-import { serchParams } from "expo-router";
-import {
-  useRouter,
-  router,
-  getParam,
-  useGlobalSearchParams,
-} from "expo-router";
+import { useLocalSearchParams } from "expo-router";
 
 function decodeCharacters(text) {
   return text
