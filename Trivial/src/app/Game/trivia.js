@@ -2,6 +2,7 @@ import { useLocalSearchParams } from "expo-router";
 import { useEffect, useState } from "react";
 import {
   ActivityIndicator,
+  Pressable,
   ScrollView,
   StyleSheet,
   Text,
@@ -34,9 +35,20 @@ export default function Trivia() {
   return (
     <ScrollView contentContainerStyle={styles.container}>
       {currentQuestion ? (
-        <View style={styles.question}>
-          <QuestionComponent item={currentQuestion} />
-        </View>
+        <>
+          <View style={styles.question}>
+            <QuestionComponent item={currentQuestion} />
+          </View>
+          <View>
+            <Pressable
+              onPress={() => {
+                setQuestionIndex(questionIndex + 1);
+              }}
+            >
+              <Text>Question suivante</Text>
+            </Pressable>
+          </View>
+        </>
       ) : (
         <Text>Aucune question trouvée</Text>
       )}
