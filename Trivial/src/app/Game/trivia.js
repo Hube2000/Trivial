@@ -13,7 +13,8 @@ export default function Trivia() {
   const params = useLocalSearchParams();
   const api = Array.isArray(params.api) ? params.api[0] : params.api;
   const [questions, setQuestions] = useState(null);
-
+  const [questionIndex, setQuestionIndex] = useState(0); // index de la page
+  const currentQuestion = questions ? questions[questionIndex] : null; // le ? c'est pour éviter une erreur avant le chargement
   useEffect(() => {
     if (api) {
       async function loadQuestions() {
@@ -32,12 +33,13 @@ export default function Trivia() {
 
   return (
     <ScrollView contentContainerStyle={styles.container}>
-      {questions.map((item, index) => (
-        <View key={index} style={styles.question}>
-          <QuestionComponent item={item} />
+      {currentQuestion ? (
+        <View style={styles.question}>
+          <QuestionComponent item={currentQuestion} />
         </View>
-      ))}
-      {questions.length === 0 && <Text>Aucune question trouvée</Text>}
+      ) : (
+        <Text>Aucune question trouvée</Text>
+      )}
     </ScrollView>
   );
 }
