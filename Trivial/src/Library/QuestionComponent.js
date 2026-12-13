@@ -12,7 +12,7 @@ function decodeCharacters(text) {
 
 export default function QuestionComponent({ item }) {
   return (
-    <View style={styles.questionBox}>
+    <View>
       <Text style={styles.question}>{decodeCharacters(item.question)}</Text>
       <Text style={styles.spec}>
         {decodeCharacters(item.type)} - {item.difficulty} -{" "}
@@ -23,7 +23,6 @@ export default function QuestionComponent({ item }) {
 }
 
 const styles = StyleSheet.create({
-  questionBox: {},
   question: {
     fontWeight: "bold",
   },

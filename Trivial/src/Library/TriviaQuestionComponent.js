@@ -1,4 +1,5 @@
-import { StyleSheet, Text, View } from "react-native";
+import { useEffect, useState } from "react";
+import { Pressable, StyleSheet, Text, View } from "react-native";
 
 // fix the unknown characters
 function decodeCharacters(text) {
@@ -11,19 +12,38 @@ function decodeCharacters(text) {
 }
 
 export default function TriviaQuestionComponent({ item }) {
+  const [selectedAnswer, setSelectedAnswer] = useState(null);
+
+  useEffect(() => {
+    setSelectedAnswer(null);
+  }, [item]);
+
   const answers = [
     ...(item.incorrect_answers || []),
     item.correct_answer,
   ].filter(Boolean);
 
   return (
-    <View style={styles.questionBox}>
+    <View>
       <Text style={styles.question}>{decodeCharacters(item.question)}</Text>
       <View style={{ gap: 8 }}>
         {answers.map((answer, index) => (
-          <View key={`${answer}-${index}`} style={styles.answer}>
+          <Pressable
+            key={`${answer}-${index}`}
+            disabled={selectedAnswer !== null} //empêche la selection après avoir choisi une réponse
+            onPress={() => setSelectedAnswer(answer)}
+            style={[
+              styles.answer,
+              selectedAnswer !== null &&
+                answer === item.correct_answer &&
+                styles.correctAnswer,
+              selectedAnswer === answer &&
+                answer !== item.correct_answer &&
+                styles.incorrectAnswer,
+            ]}
+          >
             <Text>{decodeCharacters(answer)}</Text>
-          </View>
+          </Pressable>
         ))}
       </View>
     </View>
@@ -31,7 +51,6 @@ export default function TriviaQuestionComponent({ item }) {
 }
 
 const styles = StyleSheet.create({
-  questionBox: {},
   question: {
     fontWeight: "bold",
     marginBottom: 12,
@@ -41,5 +60,13 @@ const styles = StyleSheet.create({
     borderColor: "#ccc",
     borderRadius: 8,
     padding: 12,
+  },
+  correctAnswer: {
+    borderWidth: 1,
+    borderColor: "green",
+  },
+  incorrectAnswer: {
+    borderWidth: 1,
+    borderColor: "red",
   },
 });
