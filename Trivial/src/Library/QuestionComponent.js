@@ -27,7 +27,7 @@ const styles = StyleSheet.create({
   question: {
     fontWeight: "bold",
   },
-  Spec: {
+  spec: {
     fontSize: 16,
     color: "#666",
   },

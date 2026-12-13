@@ -8,7 +8,7 @@ import {
   Text,
   View,
 } from "react-native";
-import QuestionComponent from "../../Library/QuestionComponent";
+import TriviaQuestionComponent from "../../Library/TriviaQuestionComponent";
 
 export default function Trivia() {
   const params = useLocalSearchParams();
@@ -37,7 +37,7 @@ export default function Trivia() {
       {currentQuestion ? (
         <>
           <View style={styles.question}>
-            <QuestionComponent item={currentQuestion} />
+            <TriviaQuestionComponent item={currentQuestion} />
           </View>
           <View>
             <Pressable
