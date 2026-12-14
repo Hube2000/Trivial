@@ -18,6 +18,9 @@ export default function Trivia() {
   const currentQuestion = questions ? questions[questionIndex] : null; // le ? c'est pour éviter une erreur avant le chargement
   useEffect(() => {
     if (api) {
+      setQuestionIndex(0);
+      setQuestions(null);
+
       async function loadQuestions() {
         const response = await fetch(api);
         const data = await response.json();
