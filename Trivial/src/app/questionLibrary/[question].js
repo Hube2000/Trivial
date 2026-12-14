@@ -3,7 +3,7 @@ import { ScrollView, StyleSheet, Text, View } from "react-native";
 import { decodeCharacters } from "../../Library/QuestionComponent";
 
 function firstParam(value) {
-  return Array.isArray(value) ? value[0] ?? "" : value ?? "";
+  return Array.isArray(value) ? (value[0] ?? "") : (value ?? "");
 }
 
 function listParam(value) {
@@ -32,6 +32,11 @@ export default function QuestionDetail() {
     ...(correctAnswer ? [{ answer: correctAnswer, isCorrect: true }] : []),
   ];
 
+  for (let i = answers.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [answers[i], answers[j]] = [answers[j], answers[i]];
+  }
+
   if (!question) {
     return (
       <View style={styles.empty}>
@@ -43,8 +48,9 @@ export default function QuestionDetail() {
   return (
     <ScrollView contentContainerStyle={styles.content}>
       <Text style={styles.metadata}>
-        {decodeCharacters(firstParam(categoryParam))}  · {}
-        {firstParam(difficultyParam)}  ·  {decodeCharacters(firstParam(typeParam))}
+        {decodeCharacters(firstParam(categoryParam))} · {}
+        {firstParam(difficultyParam)} ·{" "}
+        {decodeCharacters(firstParam(typeParam))}
       </Text>
       <Text style={styles.question}>{decodeCharacters(question)}</Text>
       <Text style={styles.sectionTitle}>Réponses :</Text>

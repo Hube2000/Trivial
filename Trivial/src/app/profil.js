@@ -21,6 +21,7 @@ export default function profil() {
 
   async function chargerLikes() {
     const texte = await AsyncStorage.getItem("likes");
+    const bestScore = await AsyncStorage.getItem("bestScore");
 
     if (texte !== null) {
       setLikes(JSON.parse(texte));
@@ -29,21 +30,37 @@ export default function profil() {
     }
   }
 
+  const [bestScore, setBestScore] = useState(0);
+  async function chargerBestScore() {
+    const bestScore = await AsyncStorage.getItem("bestScore");
+    if (bestScore === null || bestScore <= 0) {
+      await AsyncStorage.setItem("bestScore", "0");
+      setBestScore(0);
+    } else {
+      setBestScore(await AsyncStorage.getItem("bestScore"));
+    }
+  }
+
   useEffect(() => {
+    chargerBestScore(); //for the best score
     chargerLikes(); //for the filter
   }, []);
   return (
     <View style={styles.card}>
-      <Pressable style={styles.reloadButton} onPress={chargerLikes}>
+      <Pressable
+        style={styles.reloadButton}
+        onPress={() => {
+          chargerLikes();
+          chargerBestScore();
+        }}
+      >
         <Text style={styles.reloadButtonText}>↻</Text>
       </Pressable>
       <View style={styles.shadow} />
       <View style={styles.profil}>
         <Text style={styles.textConnexion}>Bienvenue</Text>
         <Text style={styles.profilText}>{deviceName}</Text>
-        <Text style={styles.profilText}>
-          Meilleur score :{/*bestScore.n*/} 9999
-        </Text>
+        <Text style={styles.profilText}>Meilleur score : {bestScore}</Text>
         <ScrollView style={styles.likesScroll}>
           <Text style={styles.profilText}>
             Cathegory prefere : {"\n"}

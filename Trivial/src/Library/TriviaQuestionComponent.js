@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 
 // fix the unknown characters
 function decodeCharacters(text) {
@@ -13,8 +14,25 @@ function decodeCharacters(text) {
 
 export default function TriviaQuestionComponent({ item }) {
   const [selectedAnswer, setSelectedAnswer] = useState(null);
+  const [score, setScore] = useState(0);
+  const [bestScore, setBestScore] = useState(0);
+
+  async function fetchBestScore() {
+    const bestScore = await AsyncStorage.getItem("bestScore");
+    setSelectedAnswer(null);
+    if (bestScore === null || bestScore <= 0) {
+      await AsyncStorage.setItem("bestScore", "0");
+      setBestScore(0);
+    } else {
+      await AsyncStorage.setItem("bestScore", bestScore.toString());
+      setBestScore(parseInt(bestScore));
+    }
+  }
 
   useEffect(() => {
+    fetchBestScore().catch((error) => {
+      console.error("Impossible de charger le score", error);
+    });
     setSelectedAnswer(null);
   }, [item]);
 
@@ -25,15 +43,28 @@ export default function TriviaQuestionComponent({ item }) {
 
   answers.sort(() => Math.random() - 0.5); // Mélange les réponses pour éviter que la bonne réponse soit toujours à la même position
 
+  const actualiseScore = async (choice) => {
+    if (choice === item.correct_answer) {
+      setScore(score + 1);
+      if (score + 1 > bestScore) {
+        setBestScore(score + 1);
+        await AsyncStorage.setItem("bestScore", (score + 1).toString());
+      }
+    }
+  };
+
   return (
     <View>
       <Text style={styles.question}>{decodeCharacters(item.question)}</Text>
+      <Text style={{ color: "grey" }}>Score : {score}</Text>
       <View style={{ gap: 8 }}>
         {answers.map((answer, index) => (
           <Pressable
             key={`${answer}-${index}`}
             disabled={selectedAnswer !== null} //empêche la selection après avoir choisi une réponse
-            onPress={() => setSelectedAnswer(answer)}
+            onPress={() => {
+              (setSelectedAnswer(answer), actualiseScore(answer));
+            }}
             style={[
               styles.answer,
               selectedAnswer !== null &&
