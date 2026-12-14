@@ -1,3 +1,4 @@
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useEffect, useState } from "react";
 import {
   ActivityIndicator,
@@ -6,9 +7,10 @@ import {
   ScrollView,
   StyleSheet,
   Text,
-  View
+  View,
 } from "react-native";
 import QuestionComponent from "../Library/QuestionComponent";
+import { useLocalSearchParams } from "expo-router";
 
 //const
 const API_AMOUNT_OF_QUESTION_IN_BDD =
@@ -23,6 +25,24 @@ const API_RESET_SESSION_TOKEN =
 const API_GET_TYPES = "https://opentdb.com/api_category.php"; //get the list of categories
 //main
 export default function library() {
+  const [likes, setLikes] = useState([]);
+  async function aimer(id) {
+    let nouveaux;
+    if (likes.includes(id)) {
+      nouveaux = likes.filter((l) => l !== id);
+    } else {
+      nouveaux = [...likes, id];
+    }
+    setLikes(nouveaux);
+    AsyncStorage.setItem("likes", JSON.stringify(nouveaux));
+  }
+  async function chargerLikes() {
+    const texte = await AsyncStorage.getItem("likes");
+
+    if (texte !== null) {
+      setLikes(JSON.parse(texte));
+    }
+  }
   //questions fetching and gestion
   const [session, SetSession] = useState(null);
   const [amountQuestionBDD, setAmountQuestionBDD] = useState(null);
@@ -37,6 +57,7 @@ export default function library() {
   const [showCategory, setShowCategory] = useState(false);
 
   useEffect(() => {
+    chargerLikes();
     LoadQuestions();
     GetTypeList(); //for the filter
   }, []);
@@ -126,19 +147,16 @@ export default function library() {
   //
 
   return (
-
-    <ScrollView
-      contentContainerStyle={styles.accueilContent}
-    >
+    <ScrollView contentContainerStyle={styles.accueilContent}>
       {/* filtre difficulté */}
-      <Text style = {{ fontWeight: "bold", margin: 10 }}>Difficultés :</Text>
+      <Text style={{ fontWeight: "bold", margin: 10 }}>Difficultés :</Text>
       <View style={styles.difficultyRow}>
         <ScrollView horizontal={true}>
           <Pressable
             key="easy"
             style={[
               styles.difficultyButton,
-              selectedDifficulty === "easy" && styles.difficultyButtonActive
+              selectedDifficulty === "easy" && styles.difficultyButtonActive,
             ]}
             onPress={() => {
               if (selectedDifficulty === "easy") {
@@ -147,13 +165,21 @@ export default function library() {
             }}
             title="easy"
           >
-            <Text style={[styles.difficultyButtonText, selectedDifficulty === "easy" && styles.difficultyButtonTextActive]}>easy </Text>
+            <Text
+              style={[
+                styles.difficultyButtonText,
+                selectedDifficulty === "easy" &&
+                  styles.difficultyButtonTextActive,
+              ]}
+            >
+              easy{" "}
+            </Text>
           </Pressable>
           <Pressable
             key="medium"
             style={[
               styles.difficultyButton,
-              selectedDifficulty === "medium" && styles.difficultyButtonActive
+              selectedDifficulty === "medium" && styles.difficultyButtonActive,
             ]}
             onPress={() => {
               if (selectedDifficulty === "medium") {
@@ -162,7 +188,15 @@ export default function library() {
             }}
             title="medium"
           >
-            <Text style={[styles.difficultyButtonText, selectedDifficulty === "medium" && styles.difficultyButtonTextActive]}>medium </Text>
+            <Text
+              style={[
+                styles.difficultyButtonText,
+                selectedDifficulty === "medium" &&
+                  styles.difficultyButtonTextActive,
+              ]}
+            >
+              medium{" "}
+            </Text>
           </Pressable>
           <Pressable
             key="hard"
@@ -173,27 +207,37 @@ export default function library() {
             }}
             style={[
               styles.difficultyButton,
-              selectedDifficulty === "hard" && styles.difficultyButtonActive
+              selectedDifficulty === "hard" && styles.difficultyButtonActive,
             ]}
           >
-            <Text style={[styles.difficultyButtonText, selectedDifficulty === "hard" && styles.difficultyButtonTextActive]}> hard </Text>
+            <Text
+              style={[
+                styles.difficultyButtonText,
+                selectedDifficulty === "hard" &&
+                  styles.difficultyButtonTextActive,
+              ]}
+            >
+              {" "}
+              hard{" "}
+            </Text>
           </Pressable>
         </ScrollView>
-
-
       </View>
       {/* dépliants par catégorie */}
       {typeListe.map((category) => {
         const categoryQuestions = ALLQuestions.filter(
           (question) =>
             question.category === category &&
-            (!selectedDifficulty || question.difficulty === selectedDifficulty)
+            (!selectedDifficulty || question.difficulty === selectedDifficulty),
         );
 
         const isExpanded = selectedCategory === category;
 
         return (
           <View key={category}>
+            <Pressable onPress={() => aimer(category)}>
+              <Text>{likes.includes(category) ? "★" : "☆"}</Text>
+            </Pressable>
             <Pressable
               style={styles.categoryHeader}
               onPress={() => setSelectedCategory(isExpanded ? null : category)}
@@ -205,7 +249,8 @@ export default function library() {
 
             {isExpanded && categoryQuestions.length === 0 && (
               <Text style={styles.empty}>
-                Aucune question chargée pour cette catégorie : Chargez plus de questions
+                Aucune question chargée pour cette catégorie : Chargez plus de
+                questions
               </Text>
             )}
 
@@ -232,11 +277,10 @@ export default function library() {
         )}
       </Pressable>
     </ScrollView>
-);
+  );
 }
-   
-const styles = StyleSheet.create({
 
+const styles = StyleSheet.create({
   accueilContent: {
     padding: 12,
     alignItems: "stretch",
@@ -260,7 +304,7 @@ const styles = StyleSheet.create({
   difficultyButtonActive: {
     backgroundColor: "#a34c8c",
   },
-  difficultyButtonTextActive: { 
+  difficultyButtonTextActive: {
     color: "white",
   },
   categoryHeader: {
