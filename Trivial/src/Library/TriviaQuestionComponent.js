@@ -56,17 +56,18 @@ const styles = StyleSheet.create({
     marginBottom: 12,
   },
   answer: {
-    borderWidth: 1,
-    borderColor: "#ccc",
-    borderRadius: 8,
+    marginBottom: 8,
     padding: 12,
+    borderWidth: 1,
+    borderColor: "black",
+    borderRadius: 8, 
   },
   correctAnswer: {
-    borderWidth: 1,
+    borderWidth: 2,
     borderColor: "green",
   },
   incorrectAnswer: {
-    borderWidth: 1,
+    borderWidth: 2,
     borderColor: "red",
   },
 });

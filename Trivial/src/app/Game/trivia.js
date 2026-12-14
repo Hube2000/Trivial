@@ -33,19 +33,23 @@ export default function Trivia() {
   }
 
   return (
-    <ScrollView contentContainerStyle={styles.container}>
+    <View style={styles.container}>
+    <ScrollView contentContainerStyle={styles.containerBis}>
       {currentQuestion ? (
         <>
           <View style={styles.question}>
-            <TriviaQuestionComponent item={currentQuestion} />
+            <TriviaQuestionComponent 
+            style={styles.propalQuestion}
+            item={currentQuestion} />
           </View>
           <View>
             <Pressable
+            style={styles.suivant}
               onPress={() => {
                 setQuestionIndex(questionIndex + 1);
               }}
             >
-              <Text>Question suivante</Text>
+              <Text style={styles.suivantText}>Question suivante</Text>
             </Pressable>
           </View>
         </>
@@ -53,17 +57,45 @@ export default function Trivia() {
         <Text>Aucune question trouvée</Text>
       )}
     </ScrollView>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
-    padding: 12,
+    flex: 1,
+    position: "relative",
+    marginHorizontal: "12%",
+    marginVertical: "20%",
+    boxShadow: "8px 8px 0px 0px rgba(0, 0, 0, 0.25)",
+    borderRadius: 20,
+  },
+  containerBis: {
+    flex: 1,
+    borderRadius: 20,
+    padding: "1%",
+    alignItems: "center",
+    justifyContent: "center",
+    backgroundColor: "pink",
   },
   question: {
     marginBottom: 8,
     padding: 12,
-    borderWidth: 1,
-    borderRadius: 8,
   },
+  propalQuestion: {
+    marginBottom: 8,
+    padding: 12,
+    borderWidth: 1,
+    borderColor: "black",
+    borderRadius: 8, 
+  },
+  suivant: {
+    backgroundColor: "black",
+    borderRadius: 8,
+    padding: 12,
+    marginBottom: 8,
+  },
+  suivantText: {
+    color: "white",
+  }
 });
