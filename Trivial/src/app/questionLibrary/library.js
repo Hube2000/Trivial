@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { router } from "expo-router";
 import {
   ActivityIndicator,
   FlatList,
@@ -8,7 +9,8 @@ import {
   Text,
   View
 } from "react-native";
-import QuestionComponent from "../Library/QuestionComponent";
+import QuestionComponent from "../../Library/QuestionComponent";
+import { decodeCharacters } from "../../Library/QuestionComponent";
 
 //const
 const API_AMOUNT_OF_QUESTION_IN_BDD =
@@ -212,7 +214,22 @@ export default function library() {
             {isExpanded &&
               categoryQuestions.map((item, index) => (
                 <View key={`${category}-${index}`} style={styles.question}>
+                  <Pressable
+                  onPress={() => router.push({
+                    pathname: "/questionLibrary/[question]",
+                    params: {
+                      question: item.question,
+                      type: item.type,
+                      difficulty: item.difficulty,
+                      category: item.category,
+                      correctAnswer: item.correct_answer,
+                      incorrectAnswers: item.incorrect_answers
+                    },
+                  })}
+                  accessibilityRole="button"
+                  accessibilityLabel={`Ouvrir la fiche détail de la question : ${decodeCharacters(item.question)}`}>
                   <QuestionComponent item={item} />
+                  </Pressable>
                 </View>
               ))}
           </View>

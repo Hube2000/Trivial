@@ -1,17 +1,6 @@
-import { router } from "expo-router";
-import { useEffect, useState } from "react";
-import {
-  ActivityIndicator,
-  FlatList,
-  Pressable,
-  StyleSheet,
-  Text,
-  View,
-  sleep,
-} from "react-native";
+import { StyleSheet, Text, View } from "react-native";
 
-  // fix the unknown characters 
-  function decodeCharacters(text) {
+export function decodeCharacters(text) {
   return text
     .replace(/&quot;/g, '"')
     .replace(/&#039;/g, "'")
@@ -36,7 +25,7 @@ const styles = StyleSheet.create({
   question: {
     fontWeight: "bold",
   },
-  Spec: {
+  spec: {
     fontSize: 16,
     color: "#666",
   },
