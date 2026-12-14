@@ -12,6 +12,10 @@ function decodeCharacters(text) {
     .replace(/&amp;/g, "&");
 }
 
+async function SaveCurentScore(score) {
+  await AsyncStorage.setItem("currentScore", score.toString());
+}
+
 export default function TriviaQuestionComponent({ item }) {
   const [selectedAnswer, setSelectedAnswer] = useState(null);
   const [score, setScore] = useState(0);
@@ -45,6 +49,7 @@ export default function TriviaQuestionComponent({ item }) {
 
   const actualiseScore = async (choice) => {
     if (choice === item.correct_answer) {
+      SaveCurentScore(score + 1);
       setScore(score + 1);
       if (score + 1 > bestScore) {
         setBestScore(score + 1);
@@ -93,7 +98,7 @@ const styles = StyleSheet.create({
     padding: 12,
     borderWidth: 1,
     borderColor: "black",
-    borderRadius: 8, 
+    borderRadius: 8,
   },
   correctAnswer: {
     borderWidth: 2,

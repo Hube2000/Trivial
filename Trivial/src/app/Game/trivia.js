@@ -9,14 +9,23 @@ import {
   View,
 } from "react-native";
 import TriviaQuestionComponent from "../../Library/TriviaQuestionComponent";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 
 export default function Trivia() {
+  const [currentScore, setCurrentScore] = useState(0);
+  async function LoadCurentScore() {
+    setCurrentScore(await AsyncStorage.getItem("currentScore"));
+  }
+
   const params = useLocalSearchParams();
   const api = Array.isArray(params.api) ? params.api[0] : params.api;
   const [questions, setQuestions] = useState(null);
   const [questionIndex, setQuestionIndex] = useState(0); // index de la page
   const currentQuestion = questions ? questions[questionIndex] : null; // le ? c'est pour éviter une erreur avant le chargement
   useEffect(() => {
+    LoadCurentScore().catch((error) => {
+      console.error("Impossible de charger le score", error);
+    });
     if (api) {
       setQuestionIndex(0);
       setQuestions(null);
@@ -37,29 +46,32 @@ export default function Trivia() {
 
   return (
     <View style={styles.container}>
-    <ScrollView contentContainerStyle={styles.containerBis}>
-      {currentQuestion ? (
-        <>
-          <View style={styles.question}>
-            <TriviaQuestionComponent 
-            style={styles.propalQuestion}
-            item={currentQuestion} />
-          </View>
-          <View>
-            <Pressable
-            style={styles.suivant}
-              onPress={() => {
-                setQuestionIndex(questionIndex + 1);
-              }}
-            >
-              <Text style={styles.suivantText}>Question suivante</Text>
-            </Pressable>
-          </View>
-        </>
-      ) : (
-        <Text>Aucune question trouvée</Text>
-      )}
-    </ScrollView>
+      <ScrollView contentContainerStyle={styles.containerBis}>
+        {currentQuestion ? (
+          <>
+            <View style={styles.question}>
+              <TriviaQuestionComponent
+                style={styles.propalQuestion}
+                item={currentQuestion}
+              />
+            </View>
+            <View>
+              <Pressable
+                style={styles.suivant}
+                onPress={() => {
+                  setQuestionIndex(questionIndex + 1);
+                }}
+              >
+                <Text style={styles.suivantText}>Question suivante</Text>
+              </Pressable>
+            </View>
+          </>
+        ) : (
+          <Text>
+            Aucune question trouvée, fin du quizz, ton score {currentScore}
+          </Text>
+        )}
+      </ScrollView>
     </View>
   );
 }
@@ -90,7 +102,7 @@ const styles = StyleSheet.create({
     padding: 12,
     borderWidth: 1,
     borderColor: "black",
-    borderRadius: 8, 
+    borderRadius: 8,
   },
   suivant: {
     backgroundColor: "black",
@@ -100,5 +112,5 @@ const styles = StyleSheet.create({
   },
   suivantText: {
     color: "white",
-  }
+  },
 });
