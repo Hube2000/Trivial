@@ -1,7 +1,6 @@
 import { StyleSheet, Text, View } from "react-native";
 
-// fix the unknown characters
-function decodeCharacters(text) {
+export function decodeCharacters(text) {
   return text
     .replace(/&quot;/g, '"')
     .replace(/&#039;/g, "'")
