@@ -17,14 +17,6 @@ export default function Index() {
         >
           <Text style={styles.buttonAccueilText}>Commencer</Text>
         </Pressable>
-        <Pressable
-          style={styles.buttonQuestion}
-          onPress={() => router.push(`/library`)}
-          accessibilityRole="button"
-          accessibilityLabel={`Ouvrir la librairie des questions`}
-        >
-          <Text>Voir les questions</Text>
-        </Pressable>
       </View>
     </View>
   );
