@@ -23,6 +23,8 @@ export default function TriviaQuestionComponent({ item }) {
     item.correct_answer,
   ].filter(Boolean);
 
+  answers.sort(() => Math.random() - 0.5); // Mélange les réponses pour éviter que la bonne réponse soit toujours à la même position
+
   return (
     <View>
       <Text style={styles.question}>{decodeCharacters(item.question)}</Text>
