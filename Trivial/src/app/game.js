@@ -78,10 +78,9 @@ export default function game() {
     //router.push({ pathname: '/account/settings', params: { user: 'jane' } });
 
     <View style={styles.card}>
-      <View style={styles.shadow} />
       <View style={styles.accueil}>
         <Text style={styles.textTitre}>Options</Text>
-        <Text style={styles.textParam}>Nombre de questions</Text>
+        <Text style={styles.textParam}>Nombre de questions : {nbQuestion}</Text>
         <View style={{ flexDirection: "row", alignItems: "center" }}>
           <Pressable
             style={styles.buttonAccueil}
@@ -96,7 +95,6 @@ export default function game() {
             <Text style={styles.buttonAccueilText}>+1</Text>
           </Pressable>
         </View>
-        <Text style={styles.textParam}>Nombre de question: {nbQuestion}</Text>
         <Text style={styles.textParam}>Catégories</Text>
         <View style={styles.categoryList}>
           <ScrollView horizontal>
@@ -127,10 +125,9 @@ export default function game() {
             ))}
           </ScrollView>
         </View>
-        <Text style={styles.textParam}>{selectedCategory}</Text>
+ 
         <Text style={styles.textParam}>Difficultés</Text>
         <View style={styles.categoryList}>
-          <ScrollView horizontal>
             {["easy", "medium", "hard"].map((difficultyItem) => (
               <Pressable
                 key={difficultyItem}
@@ -156,11 +153,10 @@ export default function game() {
                 </Text>
               </Pressable>
             ))}
-          </ScrollView>
         </View>
-        <Text style={styles.textParam}>Difficulté: {selectedDifficulty}</Text>
+
+        <Text style={styles.textParam}>Type</Text>
         <View style={styles.categoryList}>
-          <ScrollView horizontal>
             {["multiple", "boolean"].map((typeItem) => (
               <Pressable
                 key={typeItem}
@@ -185,12 +181,10 @@ export default function game() {
                 </Text>
               </Pressable>
             ))}
-          </ScrollView>
         </View>
-        <Text style={styles.textParam}>Type: {selectedType}</Text>
 
-        <Pressable style={styles.buttonAccueil} onPress={startGame}>
-          <Text style={styles.buttonAccueilText}>Start Game</Text>
+        <Pressable style={styles.buttonStart} onPress={startGame}>
+          <Text style={styles.buttonStartText}>Start Game</Text>
         </Pressable>
       </View>
     </View>
@@ -203,16 +197,10 @@ const styles = StyleSheet.create({
     position: "relative",
     marginHorizontal: "12%",
     marginVertical: "20%",
-  },
-  shadow: {
-    position: "absolute",
-    top: 8,
-    left: 8,
-    right: -10,
-    bottom: -10,
+    boxShadow: "8px 8px 0px 0px rgba(0, 0, 0, 0.25)",
     borderRadius: 20,
-    backgroundColor: "#bfc4c8",
   },
+
   accueil: {
     flex: 1,
     borderRadius: 20,
@@ -237,5 +225,30 @@ const styles = StyleSheet.create({
   categoryList: {
     flexDirection: "row",
     marginVertical: 10,
+  },
+  categoryButton: {
+    justifyContent: "center",
+    borderWidth: 1,
+    borderColor: "black",
+    borderRadius: 8,
+    paddingHorizontal: 20,
+    paddingVertical: 12,
+    marginHorizontal: 5,
+  },
+  categoryButtonSelected: {
+    backgroundColor: "#CB7087",
+  },
+  buttonStart: {
+    backgroundColor: "black",
+    borderWidth: 1,
+    borderColor: "black",
+    borderRadius: 8,
+    paddingHorizontal: 20,
+    paddingVertical: 12,
+    margin: 20,
+  },
+  buttonStartText:{
+    color: "white",
+    fontWeight: "bold"
   },
 });
