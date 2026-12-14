@@ -67,8 +67,8 @@ export default function Trivia() {
             </View>
           </>
         ) : (
-          <Text>
-            Aucune question trouvée, fin du quizz, ton score {currentScore}
+          <Text style={styles.finQuizz}>
+            Fin du quizz, ton score : {currentScore}
           </Text>
         )}
       </ScrollView>
@@ -112,5 +112,10 @@ const styles = StyleSheet.create({
   },
   suivantText: {
     color: "white",
+  },
+  finQuizz: {
+    fontSize: 18,
+    fontWeight: "bold",
+    textAlign: "center",
   },
 });
