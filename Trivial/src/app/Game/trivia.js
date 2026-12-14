@@ -9,13 +9,9 @@ import {
   View,
 } from "react-native";
 import TriviaQuestionComponent from "../../Library/TriviaQuestionComponent";
-import AsyncStorage from "@react-native-async-storage/async-storage";
 
 export default function Trivia() {
   const [currentScore, setCurrentScore] = useState(0);
-  async function LoadCurentScore() {
-    setCurrentScore(await AsyncStorage.getItem("currentScore"));
-  }
 
   const params = useLocalSearchParams();
   const api = Array.isArray(params.api) ? params.api[0] : params.api;
@@ -23,11 +19,9 @@ export default function Trivia() {
   const [questionIndex, setQuestionIndex] = useState(0); // index de la page
   const currentQuestion = questions ? questions[questionIndex] : null; // le ? c'est pour éviter une erreur avant le chargement
   useEffect(() => {
-    LoadCurentScore().catch((error) => {
-      console.error("Impossible de charger le score", error);
-    });
     if (api) {
       setQuestionIndex(0);
+      setCurrentScore(0);
       setQuestions(null);
 
       async function loadQuestions() {
@@ -53,6 +47,8 @@ export default function Trivia() {
               <TriviaQuestionComponent
                 style={styles.propalQuestion}
                 item={currentQuestion}
+                score={currentScore}
+                onScoreChange={setCurrentScore}
               />
             </View>
             <View>

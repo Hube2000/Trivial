@@ -16,9 +16,8 @@ async function SaveCurentScore(score) {
   await AsyncStorage.setItem("currentScore", score.toString());
 }
 
-export default function TriviaQuestionComponent({ item }) {
+export default function TriviaQuestionComponent({ item, score, onScoreChange }) {
   const [selectedAnswer, setSelectedAnswer] = useState(null);
-  const [score, setScore] = useState(0);
   const [bestScore, setBestScore] = useState(0);
 
   async function fetchBestScore() {
@@ -49,11 +48,12 @@ export default function TriviaQuestionComponent({ item }) {
 
   const actualiseScore = async (choice) => {
     if (choice === item.correct_answer) {
-      SaveCurentScore(score + 1);
-      setScore(score + 1);
-      if (score + 1 > bestScore) {
-        setBestScore(score + 1);
-        await AsyncStorage.setItem("bestScore", (score + 1).toString());
+      const newScore = score + 1;
+      SaveCurentScore(newScore);
+      onScoreChange(newScore);
+      if (newScore > bestScore) {
+        setBestScore(newScore);
+        await AsyncStorage.setItem("bestScore", newScore.toString());
       }
     }
   };
